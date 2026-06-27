@@ -65,13 +65,13 @@ $$\text{TagOverlapScore} = \frac{|\text{User Input Tags} \cap \text{Item Tags}|}
 ### 3. Dynamic Feedback Loop (Reinforcement Learning)
 When a user rates a recommendation, the profile vector ($\mathbf{U}$) is dynamically adjusted in vector space by learning rate ($\alpha = 0.15$):
 
-- **Thumbs Up (Positive Reinforcement)**:
-  $$\mathbf{U}_{\text{new}} = \text{Clamp}_{[0.0, 1.0]} \left( \mathbf{U}_{\text{old}} + \alpha (\mathbf{I}_R - \mathbf{U}_{\text{old}}) \right)$$
-  *Nudges your coordinate profile closer to the item's vector.*
+#### Thumbs Up (Positive Reinforcement)
+$$\mathbf{U}_{\text{new}} = \text{Clamp}_{[0.0, 1.0]} \left( \mathbf{U}_{\text{old}} + \alpha (\mathbf{I}_R - \mathbf{U}_{\text{old}}) \right)$$
+*This calculation nudges your active coordinate profile closer to the rated item's vector.*
 
-- **Thumbs Down (Negative Punishment)**:
-  $$\mathbf{U}_{\text{new}} = \text{Clamp}_{[0.0, 1.0]} \left( \mathbf{U}_{\text{old}} + \alpha (\mathbf{U}_{\text{old}} - \mathbf{I}_R) \right)$$
-  *Pushes your coordinate profile away from the item's vector.*
+#### Thumbs Down (Negative Punishment)
+$$\mathbf{U}_{\text{new}} = \text{Clamp}_{[0.0, 1.0]} \left( \mathbf{U}_{\text{old}} + \alpha (\mathbf{U}_{\text{old}} - \mathbf{I}_R) \right)$$
+*This calculation pushes your active coordinate profile away from the rated item's vector.*
 
 *Result*: Liking/Disliking an item dynamically shifts the sliders in the sidebar, causing the dashboard items to rank-sort instantly.
 
