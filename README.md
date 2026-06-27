@@ -62,18 +62,27 @@ User tags are compared to item tag arrays to compute textual alignment:
 
 $$\text{TagOverlapScore} = \frac{|\text{User Input Tags} \cap \text{Item Tags}|}{|\text{User Input Tags}|}$$
 
-### 3. Dynamic Feedback Loop (Reinforcement Learning)
-When a user rates a recommendation, the profile vector ($\mathbf{U}$) is dynamically adjusted in vector space by learning rate ($\alpha = 0.15$):
+### 3. Project Directory Topology & File Mapping
+Below is the directory architecture demonstrating the structural layout of the Pattern Alignment Suite:
 
-#### Thumbs Up (Positive Reinforcement)
-$$\mathbf{U}_{\text{new}} = \text{Clamp}_{[0.0, 1.0]} \left( \mathbf{U}_{\text{old}} + \alpha (\mathbf{I}_R - \mathbf{U}_{\text{old}}) \right)$$
-*This calculation nudges your active coordinate profile closer to the rated item's vector.*
-
-#### Thumbs Down (Negative Punishment)
-$$\mathbf{U}_{\text{new}} = \text{Clamp}_{[0.0, 1.0]} \left( \mathbf{U}_{\text{old}} + \alpha (\mathbf{U}_{\text{old}} - \mathbf{I}_R) \right)$$
-*This calculation pushes your active coordinate profile away from the rated item's vector.*
-
-*Result*: Liking/Disliking an item dynamically shifts the sliders in the sidebar, causing the dashboard items to rank-sort instantly.
+```bash
+DecodeLabs-Pattern-Alignment-Suite/
+│
+├── index.html        # Core Presentation Layer: Custom responsive DOM layouts, 
+│                     # slider controls, MathJax configuration block, and profile modal.
+│
+├── style.css         # Visual Styling System: Dark-themed glassmorphism, floating glow
+│                     # backgrounds, micro-interaction states, and modal layout classes.
+│
+├── app.js            # Cognitive Logic Engine: 150-item database (Movies, Books, Games), 
+│                     # Cosine Similarity mathematics, Jaccard indexing, and live DOM updates.
+│
+├── .gitignore        # Staging & Committing Filters: Excludes Windows cache files, local 
+│                     # python caches, and server logs from being pushed to GitHub.
+│
+└── README.md         # Portfolio-Grade Documentation: Details mathematics, data flows, 
+                      # running procedures, and the developer profile of Muhammad Abdullah.
+```
 
 ---
 
