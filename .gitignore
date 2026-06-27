@@ -1,0 +1,17 @@
+# System Files
+.DS_Store
+Thumbs.db
+
+# Python Cache (if running scripts locally)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Node / Dependency Directories
+node_modules/
+.npm/
+package-lock.json
+
+# Local Dev logs
+*.log
+.system_generated/

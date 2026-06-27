@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abdullah.AI // Cognitive Recommendation Suite</title>
+  <!-- Outfit Google Font for clean modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax for rendering LaTeX equations beautifully -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+
+  <!-- Background decorative glowing orbs -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="glow-orb orb-3"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>Abdullah.AI</h1>
+          <span>Pattern Alignment Suite // Project 3</span>
+        </div>
+      </div>
+      <nav class="domain-selector">
+        <button class="domain-btn active" data-domain="movies">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+            <line x1="7" y1="2" x2="7" y2="22"></line>
+            <line x1="17" y1="2" x2="17" y2="22"></line>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <line x1="2" y1="7" x2="7" y2="7"></line>
+            <line x1="2" y1="17" x2="7" y2="17"></line>
+            <line x1="17" y1="17" x2="22" y2="17"></line>
+            <line x1="17" y1="7" x2="22" y2="7"></line>
+          </svg>
+          Movies
+        </button>
+        <button class="domain-btn" data-domain="books">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          Books
+        </button>
+        <button class="domain-btn" data-domain="games">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="6" y1="12" x2="10" y2="12"></line>
+            <line x1="8" y1="10" x2="8" y2="14"></line>
+            <line x1="15" y1="13" x2="15.01" y2="13"></line>
+            <line x1="18" y1="11" x2="18.01" y2="11"></line>
+            <rect x="2" y="6" width="20" height="12" rx="3"></rect>
+          </svg>
+          Games
+        </button>
+      </nav>
+
+      <button id="profile-toggle-btn" class="profile-btn" title="View Developer Profile">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px; vertical-align: middle;">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        AI Engineer Profile
+      </button>
+
+      <div class="system-status">
+        <span class="status-indicator-dot"></span>
+        <span id="engine-status">Engine Online</span>
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <!-- Sidebar / User Profile Controls -->
+      <aside class="sidebar">
+        <div class="section-title">
+          <h2>User Profile Builder</h2>
+          <p>Tweak weights to calculate similarity scores instantly.</p>
+        </div>
+
+        <!-- Metric Profile Vector Display -->
+        <div class="profile-vector-card">
+          <div class="card-header">
+            <h3>Active Profile Vector</h3>
+            <button id="reset-profile-btn" title="Reset preferences to default">Reset</button>
+          </div>
+          <div class="vector-display" id="vector-values-list">
+            <!-- Dynamic vector values will output here -->
+          </div>
+        </div>
+
+        <div class="sliders-container">
+          <h3>Dimension Parameters</h3>
+          
+          <!-- Slider 1: Action vs Chill -->
+          <div class="slider-group">
+            <div class="slider-labels">
+              <span class="left-label">Drama / Chill</span>
+              <span class="slider-value" id="val-action">50%</span>
+              <span class="right-label">Action / Energy</span>
+            </div>
+            <input type="range" class="vector-slider" id="slider-action" min="0" max="1" step="0.05" value="0.5">
+          </div>
+
+          <!-- Slider 2: Pacing -->
+          <div class="slider-group">
+            <div class="slider-labels">
+              <span class="left-label">Slow & Deep</span>
+              <span class="slider-value" id="val-pacing">50%</span>
+              <span class="right-label">Fast & Snappy</span>
+            </div>
+            <input type="range" class="vector-slider" id="slider-pacing" min="0" max="1" step="0.05" value="0.5">
+          </div>
+
+          <!-- Slider 3: Vibe -->
+          <div class="slider-group">
+            <div class="slider-labels">
+              <span class="left-label">Dark / Gritty</span>
+              <span class="slider-value" id="val-vibe">50%</span>
+              <span class="right-label">Light / Uplifting</span>
+            </div>
+            <input type="range" class="vector-slider" id="slider-vibe" min="0" max="1" step="0.05" value="0.5">
+          </div>
+
+          <!-- Slider 4: Complexity -->
+          <div class="slider-group">
+            <div class="slider-labels">
+              <span class="left-label">Casual / Simple</span>
+              <span class="slider-value" id="val-complexity">50%</span>
+              <span class="right-label">Complex / Deep</span>
+            </div>
+            <input type="range" class="vector-slider" id="slider-complexity" min="0" max="1" step="0.05" value="0.5">
+          </div>
+
+          <!-- Slider 5: Era -->
+          <div class="slider-group">
+            <div class="slider-labels">
+              <span class="left-label">Vintage / Classic</span>
+              <span class="slider-value" id="val-era">50%</span>
+              <span class="right-label">Modern / Future</span>
+            </div>
+            <input type="range" class="vector-slider" id="slider-era" min="0" max="1" step="0.05" value="0.5">
+          </div>
+        </div>
+
+        <div class="genre-section">
+          <h3>Filter Genres</h3>
+          <div class="genre-grid" id="genre-checkboxes-container">
+            <!-- Populated dynamically by javascript -->
+          </div>
+        </div>
+
+        <div class="keywords-section">
+          <h3>Keywords & Interests</h3>
+          <div class="tag-input-container">
+            <input type="text" id="tag-input" placeholder="Type tag (e.g. space, magic) and press Enter">
+          </div>
+          <div class="active-tags-container" id="active-tags-list">
+            <!-- Selected tags will appear here -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Dashboard View -->
+      <main class="dashboard-content">
+        <!-- Dashboard Subheader -->
+        <div class="dashboard-header">
+          <div class="search-bar-container">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="search-bar" placeholder="Search items by title or keywords...">
+          </div>
+          <div class="sorting-controls">
+            <span>Algorithm weight:</span>
+            <div class="algo-mix-slider">
+              <span>Vector</span>
+              <input type="range" id="mix-ratio" min="0" max="1" step="0.1" value="0.7">
+              <span>Keywords</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommendations Grid -->
+        <section class="recommendations-section">
+          <div class="section-header">
+            <h2>Recommended for You</h2>
+            <span class="match-count" id="match-count-badge">8 items matching</span>
+          </div>
+          
+          <div class="recommendations-grid" id="recommendations-container">
+            <!-- Dynamic recommendation cards will load here -->
+          </div>
+        </section>
+
+        <!-- Insights and Math Breakdown -->
+        <section class="insights-section">
+          <div class="panel-header">
+            <h2>Mathematical Insights (Cosine Similarity)</h2>
+          </div>
+          <div class="insights-grid">
+            <div class="formula-card">
+              <h4>Cosine Similarity Equation</h4>
+              <div class="math-formula">
+                $$\text{Similarity}(\mathbf{U}, \mathbf{I}) = \frac{\mathbf{U} \cdot \mathbf{I}}{\|\mathbf{U}\| \|\mathbf{I}\|} = \frac{\sum U_i I_i}{\sqrt{\sum U_i^2} \sqrt{\sum I_i^2}}$$
+              </div>
+              <p>Computes the cosine angle between User Profile vector <span class="highlight">U</span> and Item vector <span class="highlight">I</span> in high-dimensional preference space. Direction matters, not vector magnitude.</p>
+            </div>
+            
+            <div class="formula-card">
+              <h4>Combined Scoring Formula</h4>
+              <div class="math-formula">
+                $$\text{Score} = (w_{v} \cdot \text{Similarity}) + (w_{t} \cdot \text{JaccardTagScore})$$
+              </div>
+              <p>Blends pure vector similarity with Jaccard-like tag matches based on keyword inputs, weighted by the slider at the top.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Add Custom Item Panel -->
+        <section class="custom-item-section">
+          <div class="panel-header">
+            <h2>Add Custom Item to Database</h2>
+            <p>Teach the AI new content. Customize its vector coordinates and tags to see where it ranks.</p>
+          </div>
+          <form id="add-item-form" class="custom-item-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="custom-title">Item Title</label>
+                <input type="text" id="custom-title" required placeholder="e.g. Interstellar, Dune, etc.">
+              </div>
+              <div class="form-group">
+                <label for="custom-genres">Genres (Comma separated)</label>
+                <input type="text" id="custom-genres" required placeholder="e.g. Sci-Fi, Adventure, Drama">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="custom-desc">Synopsis / Description</label>
+              <textarea id="custom-desc" rows="2" required placeholder="A brief description of this item..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="custom-tags">Keyword Tags (Comma separated)</label>
+              <input type="text" id="custom-tags" placeholder="e.g. space, time travel, dystopia">
+            </div>
+
+            <div class="form-row vector-inputs-row">
+              <div class="vector-input-cell">
+                <label for="ci-action">Action / Energy</label>
+                <input type="range" id="ci-action" min="0" max="1" step="0.1" value="0.5">
+              </div>
+              <div class="vector-input-cell">
+                <label for="ci-pacing">Pacing</label>
+                <input type="range" id="ci-pacing" min="0" max="1" step="0.1" value="0.5">
+              </div>
+              <div class="vector-input-cell">
+                <label for="ci-vibe">Light Tone</label>
+                <input type="range" id="ci-vibe" min="0" max="1" step="0.1" value="0.5">
+              </div>
+              <div class="vector-input-cell">
+                <label for="ci-complexity">Complexity</label>
+                <input type="range" id="ci-complexity" min="0" max="1" step="0.1" value="0.5">
+              </div>
+              <div class="vector-input-cell">
+                <label for="ci-era">Modernity</label>
+                <input type="range" id="ci-era" min="0" max="1" step="0.1" value="0.5">
+              </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Inject Item Into Database</button>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Developer Profile Modal -->
+  <div id="profile-modal" class="modal-overlay">
+    <div class="modal-card">
+      <button class="close-modal-btn" id="close-modal-btn" title="Close Overlay">&times;</button>
+      
+      <div class="modal-header">
+        <div class="avatar-glow">MA</div>
+        <h2>Muhammad Abdullah</h2>
+        <span class="role-badge">AI / ML & Full-Stack AI Engineer</span>
+        <p class="location-badge">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          Lahore, Pakistan
+        </p>
+      </div>
+
+      <div class="modal-body-split">
+        <!-- Left Side: Bio & Links -->
+        <div class="modal-left">
+          <div class="profile-section">
+            <h3>Mission Statement</h3>
+            <p class="intro-p">Pioneering the next generation of predictive logic, machine learning pipelines, and agentic AI systems.</p>
+            <p>I am Muhammad Abdullah, a forward-looking Computer Science innovator at the intersection of Deep Learning, Large Language Models (LLMs), NLP, and Full-Stack AI. I design production-ready intelligent architectures that translate raw high-dimensional data vectors into real-world business insights.</p>
+          </div>
+          
+          <div class="profile-contacts-card">
+            <h3>Secure Connection Gateways</h3>
+            <div class="contacts-grid">
+              <a href="mailto:meharabdullah4337@gmail.com" class="contact-btn-premium" target="_blank">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                Email
+              </a>
+              <a href="https://github.com/muhammadabdullah-devpk" class="contact-btn-premium" target="_blank">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+                GitHub
+              </a>
+              <a href="https://linkedin.com/in/muhammad-abdullah-devpk" class="contact-btn-premium" target="_blank">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Core Competencies -->
+        <div class="modal-right">
+          <div class="profile-section">
+            <h3>Demonstrated Project Architecture</h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.85rem; line-height: 1.4;">This engine showcases production-grade algorithmic alignment, translating raw user preferences into highly relevant content rankings:</p>
+            
+            <div class="skills-block">
+              <div class="skills-category">
+                <h4>Algorithms & Mathematical Logic</h4>
+                <div class="skills-tags">
+                  <span class="skill-tag">Cosine Similarity Logic</span>
+                  <span class="skill-tag">Vector Space Mapping</span>
+                  <span class="skill-tag">Jaccard Index Matching</span>
+                  <span class="skill-tag">Dynamic Feedback (Reinforcement)</span>
+                </div>
+              </div>
+
+              <div class="skills-category" style="margin-top: 1rem;">
+                <h4>Software Engineering & Systems</h4>
+                <div class="skills-tags">
+                  <span class="skill-tag">Real-Time State Modifiers</span>
+                  <span class="skill-tag">High-Volume Local Caching</span>
+                  <span class="skill-tag">Mathematical TeX Formatting</span>
+                  <span class="skill-tag">Production-Grade Web UI</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
